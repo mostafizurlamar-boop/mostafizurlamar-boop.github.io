@@ -172,6 +172,10 @@ th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; text-t
 td:first-child { font-weight: 600; width: 34%; }
 td:first-child a { color: var(--ink); }
 td:first-child a:hover { color: var(--accent); }
+.facts-table { min-width: 0; max-width: 38rem; margin-top: 0.75rem; }
+.facts-table th { width: 12.5rem; padding-right: 1.5rem; white-space: nowrap; vertical-align: top; }
+.facts-table td:first-child, .facts-table td { font-weight: 400; width: auto; font-variant-numeric: tabular-nums; }
+.status.ok { border-color: var(--accent); color: var(--accent); }
 code { font-family: var(--font-mono); font-size: 0.875em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05rem 0.35rem; white-space: nowrap; }
 
 /* Publications */
@@ -223,6 +227,7 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
       <a href="#about">About</a>
       <a href="#software">Software</a>
       <a href="#publications">Publications</a>
+      <a href="#ip">Patent &amp; copyright</a>
       <a href="#recognition">Recognition</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -240,6 +245,8 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
         <span><b>18</b> articles and papers</span>
         <span><b>1</b> book</span>
         <span><b>2</b> best paper awards</span>
+        <span><b>1</b> copyright registration</span>
+        <span><b>1</b> patent application</span>
         <span><b>322</b> citations</span>
         <span>h-index <b>8</b></span>
       </div>
@@ -477,10 +484,54 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
     </div>
   </section>
 
+  <section id="ip">
+    <div class="row head">
+      <div class="label">04 Rights</div>
+      <h2>Copyright registration and patent application</h2>
+    </div>
+    <div class="row">
+      <div class="when">2 Jul 2026</div>
+      <div class="body entry">
+        <h3>Machine Learning-Based Predictive Maintenance System for Industrial Equipment</h3>
+        <p class="org">Copyright registration, Canadian Intellectual Property Office</p>
+        <div class="table-scroll">
+          <table class="facts-table">
+            <tbody>
+              <tr><th scope="row">Registration number</th><td>1247031</td></tr>
+              <tr><th scope="row">Date of registration</th><td>2 July 2026</td></tr>
+              <tr><th scope="row">Category</th><td>Literary work</td></tr>
+              <tr><th scope="row">Role</th><td>Co-author and co-owner, with other named authors and owners</td></tr>
+              <tr><th scope="row">Status</th><td><span class="status ok">Registered</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">The record can be looked up by registration number in the <a href="https://www.ic.gc.ca/app/opic-cipo/cpyrghts/dsplySrch.do?lang=eng">Canadian Copyright Database</a>.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">27 Mar 2026</div>
+      <div class="body entry">
+        <h3>Smart Nerve Activation Device for Healthcare</h3>
+        <p class="org">Utility patent application, United States Patent and Trademark Office</p>
+        <div class="table-scroll">
+          <table class="facts-table">
+            <tbody>
+              <tr><th scope="row">Application number</th><td>19/631,929</td></tr>
+              <tr><th scope="row">Filed</th><td>27 March 2026</td></tr>
+              <tr><th scope="row">Type</th><td>Nonprovisional utility application</td></tr>
+              <tr><th scope="row">Role</th><td>One of fourteen named inventors</td></tr>
+              <tr><th scope="row">Status</th><td><span class="status">Pending</span> An application is not a granted patent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="recognition">
     <div class="row head">
-      <div class="label">04 Recognition</div>
-      <h2>Awards, intellectual property and service</h2>
+      <div class="label">05 Recognition</div>
+      <h2>Awards and service</h2>
     </div>
     <div class="row">
       <div class="when">Apr 2026</div>
@@ -501,20 +552,6 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
       <div class="body entry">
         <h3>Best Paper Award, ASRC 2025</h3>
         <p class="org">American Scholarly Research Conference. For the meta-analytical review of AI use cases in healthcare, retail and cybersecurity.</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="when">Jul 2026</div>
-      <div class="body entry">
-        <h3>Copyright registration, Canada</h3>
-        <p class="org">Registration No. 1247031, “Machine Learning-Based Predictive Maintenance System for Industrial Equipment.” Co-owner.</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="when">Mar 2026</div>
-      <div class="body entry">
-        <h3>U.S. patent application, pending</h3>
-        <p class="org">Application No. 19/631,929, “Smart Nerve Activation Device for Healthcare.” Named co-inventor.</p>
       </div>
     </div>
     <div class="row">
@@ -543,7 +580,7 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
 
   <section id="experience">
     <div class="row head">
-      <div class="label">05 Experience</div>
+      <div class="label">06 Experience</div>
       <h2>Work, research appointments and education</h2>
     </div>
 
@@ -667,7 +704,7 @@ footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-s
 
   <section id="contact">
     <div class="row head">
-      <div class="label">06 Contact</div>
+      <div class="label">07 Contact</div>
       <h2>Get in touch</h2>
     </div>
     <div class="row">
