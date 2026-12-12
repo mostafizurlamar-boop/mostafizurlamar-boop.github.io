@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Mostafizur Rahman</title>
+<meta name="description" content="Md Mostafizur Rahman: procurement and financial analysis, and research on machine learning for fraud screening, risk analytics and financial transparency.">
+<meta property="og:title" content="Md Mostafizur Rahman">
+<meta property="og:description" content="Procurement and financial analysis. Research on machine learning for fraud screening, risk analytics and financial transparency.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://mostafizurlamar-boop.github.io/">
+<meta property="og:image" content="https://mostafizurlamar-boop.github.io/assets/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b6b50'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23f3f5f1'%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a ledger page. Dates and section labels sit in a margin column,
+     entries sit to the right of a double vertical rule, as on ruled account paper. */
+  --paper: #f3f5f1;
+  --sheet: #fbfcfa;
+  --ink: #16211d;
+  --muted: #53615b;
+  --rule: #cdd7cf;
+  --accent: #0b6b50;
+  --mark: #8f4c06;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  --margin-col: 9.5rem;
+  --gap: 2.25rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1513;
+    --sheet: #141d1a;
+    --ink: #e3ebe6;
+    --muted: #9aaba3;
+    --rule: #27352f;
+    --accent: #62cfa7;
+    --mark: #e3a557;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Top bar */
+.top {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky; top: 0; z-index: 5;
+}
+.top .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.25rem 1.5rem; padding-top: 0.8rem; padding-bottom: 0.8rem;
+}
+.top .who { font-family: var(--font-display); font-weight: 600; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.top nav a {
+  font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.02em;
+  color: var(--muted); text-decoration: none;
+}
+.top nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero { padding: 3.5rem 0 3rem; }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 3rem; align-items: start;
+}
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem;
+}
+.hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.75rem); line-height: 1.08; letter-spacing: -0.01em; }
+.hero .lede { font-size: 1.1875rem; line-height: 1.55; max-width: 38rem; margin-top: 1.25rem; }
+.facts {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.5rem;
+  font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.facts b { color: var(--ink); font-weight: 500; }
+.facts-note { font-size: 0.8125rem; color: var(--muted); margin-top: 0.4rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-block; padding: 0.5rem 0.95rem; border: 1px solid var(--accent);
+  border-radius: 3px; font-size: 0.9375rem; font-weight: 500; text-decoration: none;
+  color: var(--accent); background: transparent;
+}
+.btn:hover { background: var(--accent); color: var(--paper); }
+.btn.solid { background: var(--accent); color: var(--paper); }
+.btn.solid:hover { background: transparent; color: var(--accent); }
+.portrait { position: relative; }
+.portrait img { border-radius: 3px; border: 1px solid var(--rule); background: #fff; }
+.portrait::after {
+  content: ""; position: absolute; inset: 0.6rem -0.6rem -0.6rem 0.6rem;
+  border: 1px solid var(--accent); border-radius: 3px; z-index: -1; opacity: 0.55;
+}
+
+/* Ledger body */
+main { position: relative; }
+.ledger { position: relative; padding-bottom: 2rem; }
+.ledger::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--margin-col) + var(--gap) / 2 - 2px); width: 3px;
+  border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: 0.35;
+}
+section { padding: 2.75rem 0 0.5rem; border-top: 1px solid var(--rule); scroll-margin-top: 3.5rem; }
+.row {
+  display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--gap); align-items: baseline;
+}
+.row + .row { margin-top: 1.5rem; }
+.when, .label {
+  font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5;
+  color: var(--muted); font-variant-numeric: tabular-nums; text-align: right;
+}
+.label { color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.head { margin-bottom: 1.5rem; }
+.head h2 { font-size: 1.75rem; line-height: 1.2; }
+.body > * + * { margin-top: 0.75rem; }
+.body p, .body li { max-width: 42rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9375rem; }
+
+.entry h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.entry .org { color: var(--muted); }
+.entry ul { margin-top: 0.5rem; }
+.bullets li { position: relative; padding-left: 1.1rem; }
+.bullets li + li { margin-top: 0.35rem; }
+.bullets li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em; width: 0.45rem; height: 1px; background: var(--accent);
+}
+
+.focus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 2rem; max-width: 46rem; }
+.focus li { max-width: none; }
+
+/* Toolkit */
+.status {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.8125rem;
+  padding: 0.2rem 0.6rem; border: 1px solid var(--mark); color: var(--mark); border-radius: 2px;
+}
+.table-scroll { overflow-x: auto; max-width: 50rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9375rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td:first-child { font-weight: 600; width: 34%; }
+td:first-child a { color: var(--ink); }
+td:first-child a:hover { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.875em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05rem 0.35rem; white-space: nowrap; }
+
+/* Publications */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filters button {
+  font: inherit; font-size: 0.875rem; padding: 0.3rem 0.8rem; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px;
+}
+.filters button:hover { border-color: var(--accent); color: var(--accent); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.filters .count { font-family: var(--font-mono); font-size: 0.75rem; margin-left: 0.3rem; opacity: 0.85; }
+.pubs > li + li { margin-top: 1.25rem; }
+.pub-title { font-weight: 600; line-height: 1.4; max-width: 44rem; }
+.pub-meta { font-size: 0.9375rem; color: var(--muted); margin-top: 0.2rem; max-width: 44rem; }
+.pub-meta b { color: var(--ink); font-weight: 600; }
+.tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 0.05rem 0.4rem; border: 1px solid var(--rule); border-radius: 2px;
+  color: var(--muted); margin-right: 0.35rem; vertical-align: 0.08em;
+}
+.tag.award { border-color: var(--mark); color: var(--mark); }
+[hidden] { display: none !important; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 2rem 0 3rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+footer p { font-size: 0.875rem; color: var(--muted); max-width: 38rem; }
+footer .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9375rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+  .hero { padding: 2.25rem 0 2rem; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .portrait { max-width: 11rem; order: -1; }
+  .ledger::before { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 0.2rem; }
+  .when, .label { text-align: left; }
+  .focus { grid-template-columns: 1fr; }
+  section { padding-top: 2.25rem; }
+  .top nav { gap: 0.2rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="who" href="#top">Md Mostafizur Rahman</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#software">Software</a>
+      <a href="#publications">Publications</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Procurement analysis · Fraud and risk analytics</p>
+      <h1>Md Mostafizur Rahman</h1>
+      <p class="lede">Senior Financial Analyst in the Department of Purchasing Services at Ball State University. I study how machine learning can support fraud screening, risk analytics and financial transparency in public-sector and financial systems.</p>
+      <div class="facts" aria-label="Research summary">
+        <span><b>18</b> articles and papers</span>
+        <span><b>1</b> book</span>
+        <span><b>2</b> best paper awards</span>
+        <span><b>322</b> citations</span>
+        <span>h-index <b>8</b></span>
+      </div>
+      <p class="facts-note">Citation figures from Google Scholar, September 2026.</p>
+      <div class="links">
+        <a class="btn solid" href="https://scholar.google.com/citations?user=S8WBz-8AAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a>
+        <a class="btn" href="https://github.com/mostafizurlamar-boop" rel="me noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mdmostafizurrahmanlamar/" rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="assets/portrait.jpg" width="720" height="720" alt="Portrait of Md Mostafizur Rahman">
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap ledger">
+
+  <section id="about">
+    <div class="row head">
+      <div class="label">01 About</div>
+      <h2>Finance practice and analytics research</h2>
+    </div>
+    <div class="row">
+      <div class="when"></div>
+      <div class="body">
+        <p>I work on procurement analysis and sourcing for technology, software and related commodities at a public university, using spend, vendor and transaction data to support transparency and accountability in purchasing.</p>
+        <p>Before moving to the United States I spent seven years in banking and telecom in Bangladesh, in credit operations at AB Bank and in procurement and customer analytics at Teletalk Bangladesh. I hold an MS in Management Information Systems from Lamar University and an MBA and BBA from the University of Dhaka.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Interests</div>
+      <div class="body">
+        <ul class="focus bullets">
+          <li>Financial fraud detection, anomaly detection and risk analytics</li>
+          <li>Machine learning for predictive analytics</li>
+          <li>Procurement and public-sector financial transparency</li>
+          <li>Business intelligence and decision support</li>
+          <li>Data privacy, security and governance in enterprise systems</li>
+          <li>Query optimization and AI-ready data pipelines</li>
+          <li>Explainable decision-support tools</li>
+          <li>Dashboards with Power BI, Tableau and SQL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="software">
+    <div class="row head">
+      <div class="label">02 Software</div>
+      <h2>Public Payment Integrity Toolkit</h2>
+    </div>
+    <div class="row">
+      <div class="when">v0.3.0</div>
+      <div class="body">
+        <p><span class="status">Alpha · synthetic data only</span></p>
+        <p>An open-source Python toolkit for testing payment-integrity screening methods on procurement payments and healthcare claims. It has been run on synthetic data only and has not been piloted, adopted or endorsed by any institution. Its outputs are screening leads for a human reviewer, not findings of fraud.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">Command</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/blob/main/docs/benchmark.md">Temporal Fraud Detection Benchmark</a></td>
+                <td>Trains a baseline on older transactions, scores later ones, and reports alert volume, precision and recall by period.</td>
+                <td><code>ppit benchmark</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/blob/main/docs/drift_monitor.md">Payment and Procurement Drift Monitor</a></td>
+                <td>Reports when recent payments differ from a reference period in amounts, vendor activity, frequency or alert rate.</td>
+                <td><code>ppit drift</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/blob/main/docs/explorer.md">Procurement Anomaly and Relationship Explorer</a></td>
+                <td>Flags duplicate invoices, unusually frequent payments and amount outliers, each with a plain explanation.</td>
+                <td><code>ppit explore</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/blob/main/docs/synthetic_claims.md">Synthetic Healthcare Claims Test Generator</a></td>
+                <td>Writes fictional claims with inserted test scenarios and an answer key, then scores the checks against it.</td>
+                <td><code>ppit make-claims</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/blob/main/docs/pilot_kit.md">Pilot Evaluation and Reviewer Report Kit</a></td>
+                <td>Templates for planning a pilot, recording review capacity, reporting results and documenting disclosure approval.</td>
+                <td><code>ppit pilot-kit</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit">Repository</a>
+          <a class="btn" href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/releases">Releases</a>
+          <a class="btn" href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/tree/main/examples">Example reports</a>
+        </div>
+        <p class="small muted" id="standalone-note">Each component is also packaged on its own, with the same code:
+          <a href="https://github.com/mostafizurlamar-boop/temporal-fraud-detection-benchmark">benchmark</a> ·
+          <a href="https://github.com/mostafizurlamar-boop/payment-procurement-drift-monitor">drift monitor</a> ·
+          <a href="https://github.com/mostafizurlamar-boop/procurement-anomaly-relationship-explorer">explorer</a> ·
+          <a href="https://github.com/mostafizurlamar-boop/synthetic-healthcare-claims-generator">claims generator</a> ·
+          <a href="https://github.com/mostafizurlamar-boop/pilot-evaluation-report-kit">pilot kit</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="row head">
+      <div class="label">03 Research</div>
+      <h2>Publications</h2>
+    </div>
+    <div class="row">
+      <div class="when">Show</div>
+      <div class="body">
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button type="button" id="filter-all" data-filter="all" aria-pressed="true">All<span class="count">18</span></button>
+          <button type="button" id="filter-journal" data-filter="journal" aria-pressed="false">Journal articles<span class="count">11</span></button>
+          <button type="button" id="filter-conference" data-filter="conference" aria-pressed="false">Conference papers<span class="count">7</span></button>
+          <button type="button" id="filter-award" data-filter="award" aria-pressed="false">Best paper awards<span class="count">2</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row year">
+      <div class="when">2026</div>
+      <ol class="pubs">
+        <li data-type="journal">
+          <p class="pub-title">A robust machine learning framework for detecting temporal drift in financial fraud prevention</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Zuberi, N., <b>Rahman, M. M.</b>, Rashid, S. U., Ahsan, M. N., Rahman, M. S., &amp; Mollah, M. H. O. R. <i>Scientific Reports</i>, 16, 27776. <a href="https://doi.org/10.1038/s41598-026-58285-5">doi:10.1038/s41598-026-58285-5</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">AI-enabled HRM systems in business organizations: Effects on workforce outcomes and the roles of trust and privacy</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Shil, H. C., Rabby, S. K. M. A. H., <b>Rahman, M. M.</b>, Mumtahina, N., Islam, M. A., Zafreen, F., Islam, A., &amp; Fassi, M. A. <i>Frontiers in Artificial Intelligence</i>, 9, 1847241. <a href="https://doi.org/10.3389/frai.2026.1847241">doi:10.3389/frai.2026.1847241</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">AI-driven risk analytics models for early detection of financial noncompliance in multi-branch banking systems</p>
+          <p class="pub-meta"><span class="tag">Journal</span><b>Rahman, M. M.</b>, &amp; Ahmmed, M. J. <i>American Journal of Data Science and Analytics</i>, 7(4), 81–123.</p>
+        </li>
+        <li data-type="conference" data-award="true">
+          <p class="pub-title">Neuro-symbolic financial fraud analytics using decentralized ledger intelligence and graph attention networks</p>
+          <p class="pub-meta"><span class="tag">Conference</span><span class="tag award">Best paper</span>Saha, S. K., Hossen, M., Sarker, A. R., Alam, M. F. B., Khan, M. S., &amp; <b>Rahman, M. M.</b> 8th International Conference on Smart Computing and Informatics (SCI-2026), Swinburne Vietnam, Hanoi, April 28–29, 2026. Springer Lecture Notes in Networks and Systems, in production.</p>
+        </li>
+        <li data-type="conference">
+          <p class="pub-title">Anticipatory cyber-attack surface analysis by temporal graph representation learning with large graph transformers</p>
+          <p class="pub-meta"><span class="tag">Conference</span>Sarker, A. R., Alam, M. F. B., Sakin, K. M., Zahan, M. S., <b>Rahman, M. M.</b>, &amp; Khan, M. S. 5th International Conference on Computer Engineering, Technologies and Applications (CETA 2026), Antalya, Türkiye, April 27–29, 2026. ACM, in production.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="row year">
+      <div class="when">2025</div>
+      <ol class="pubs">
+        <li data-type="journal">
+          <p class="pub-title">Data-driven graph neural network models for detecting fraudulent insurance claims in healthcare systems</p>
+          <p class="pub-meta"><span class="tag">Journal</span><b>Rahman, M. M.</b> <i>American Journal of Interdisciplinary Studies</i>, 6(1), 263–294. <a href="https://doi.org/10.63125/pmqa1e33">doi:10.63125/pmqa1e33</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">Data privacy in business intelligence systems: Ensuring compliance in HRIS and enterprise platforms</p>
+          <p class="pub-meta"><span class="tag">Journal</span><b>Rahman, M. M.</b>, Faruk, O. M., &amp; Jyoti, S. N. <i>International Journal of Scientific Interdisciplinary Research</i>, 6(1), 97–136. <a href="https://doi.org/10.63125/527rnx08">doi:10.63125/527rnx08</a></p>
+        </li>
+        <li data-type="conference" data-award="true">
+          <p class="pub-title">Transformative applications of AI in emerging technology sectors: A comprehensive meta-analytical review of use cases in healthcare, retail, and cybersecurity</p>
+          <p class="pub-meta"><span class="tag">Conference</span><span class="tag award">Best paper</span>Sarker, M. T. H., Al Maruf, A., Islam, S., &amp; <b>Rahman, M. M.</b> <i>ASRC Procedia: Global Perspectives in Science and Scholarship</i>, 1(1), 121–141. American Scholarly Research Conference (ASRC) 2025. <a href="https://doi.org/10.63125/45zpb481">doi:10.63125/45zpb481</a></p>
+        </li>
+        <li data-type="conference">
+          <p class="pub-title">Hyperparameter optimization: Achieving state-of-the-art caloric burn prediction with fine-tuned MLPRegressor</p>
+          <p class="pub-meta"><span class="tag">Conference</span>Arman, M., Banik, S., Rusho, M. A., Sayem, S., <b>Rahman, M. M.</b>, Kabir, T., et al. 2025 IEEE 4th International Conference on Computing and Machine Intelligence (ICMI).</p>
+        </li>
+        <li data-type="conference">
+          <p class="pub-title">Enhancing crypto investment decisions: Mining cryptocurrency market trends with machine learning</p>
+          <p class="pub-meta"><span class="tag">Conference</span>Sarower, M. S. A., Akhter, S., <b>Rahman, M. M.</b>, Muntaha, S., et al. 3rd International Conference on Big Data, IoT and Machine Learning (BIM 2025), Dhaka, September 25–27, 2025.</p>
+        </li>
+        <li data-type="conference">
+          <p class="pub-title">The double-edged sword of artificial intelligence in banking: Efficiency versus ethics</p>
+          <p class="pub-meta"><span class="tag">Conference</span>Paul, S., Kazi, I., <b>Rahman, M. M.</b>, Shil, H. C., Aziz, J., Jafrin, Z., &amp; Zaman, F. A. Case study presented at the 2nd International Case Conference on Business and Management (ICCBM 2025), BRAC University. Emerald Publishing.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="row year">
+      <div class="when">2024</div>
+      <ol class="pubs">
+        <li data-type="journal">
+          <p class="pub-title">Advanced predictive analytics for comprehensive risk assessment in financial markets: Strategic applications and sector-wide implications</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Nahar, J., Hossain, M. S., <b>Rahman, M. M.</b>, &amp; Hossain, M. A. <i>Global Mainstream Journal of Business, Economics, Development &amp; Project Management</i>, 3(4), 39–53. <a href="https://doi.org/10.62304/jbedpm.v3i4.148">doi:10.62304/jbedpm.v3i4.148</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">Advanced query optimization in SQL databases for real-time big data analytics</p>
+          <p class="pub-meta"><span class="tag">Journal</span><b>Rahman, M. M.</b>, Islam, S., Kamruzzaman, M., &amp; Joy, Z. H. <i>Academic Journal on Business Administration, Innovation &amp; Sustainability</i>, 4(3). <a href="https://doi.org/10.69593/ajbais.v4i3.77">doi:10.69593/ajbais.v4i3.77</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">Advancing data security in global banking: Innovative big data management techniques</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Hasan, M., <b>Rahman, M. M.</b>, Hossain, M. S., &amp; Ahad, M. A. <i>International Journal of Management Information Systems and Data Science</i>, 1(2), 26–37. <a href="https://doi.org/10.62304/ijmisds.v1i2.133">doi:10.62304/ijmisds.v1i2.133</a></p>
+        </li>
+        <li data-type="conference">
+          <p class="pub-title">Machine learning-driven demand prediction for off-grid PV-integrated EV charging stations</p>
+          <p class="pub-meta"><span class="tag">Conference</span>Shib, S. K., Dipto, D. R., Rahman, M. T., <b>Rahman, M. M.</b>, Islam, R., &amp; Shufian, A. 2024 IEEE 3rd International Conference on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON), 152–157. <a href="https://doi.org/10.1109/raaicon64172.2024.10928528">doi:10.1109/raaicon64172.2024.10928528</a></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="row year">
+      <div class="when">2023</div>
+      <ol class="pubs">
+        <li data-type="journal">
+          <p class="pub-title">Impact of GFMIS-driven financial transparency on strategic marketing decisions in government agencies</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Uzzaman, A., Akhter, T., <b>Rahman, M. M.</b>, &amp; Waliullah, M. <i>Review of Applied Science and Technology</i>, 2(1), 85–112. <a href="https://doi.org/10.63125/8nqhhm56">doi:10.63125/8nqhhm56</a></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="row year">
+      <div class="when">2022</div>
+      <ol class="pubs">
+        <li data-type="journal">
+          <p class="pub-title">AI-ready data engineering pipelines: A review of medallion architecture and cloud-based integration models</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Mohna, H. A., Barua, T., Mohiuddin, M., &amp; <b>Rahman, M. M.</b> <i>American Journal of Scholarly Research and Innovation</i>, 1(1), 319–350. <a href="https://doi.org/10.63125/51kxtf08">doi:10.63125/51kxtf08</a></p>
+        </li>
+        <li data-type="journal">
+          <p class="pub-title">Forecasting future investment value with machine learning, neural networks, and ensemble learning: A meta-analytic study</p>
+          <p class="pub-meta"><span class="tag">Journal</span>Apu, K. U., <b>Rahman, M. M.</b>, Hoque, A. B., &amp; Bhuiyan, M. <i>Review of Applied Science and Technology</i>, 1(2), 1–25. <a href="https://doi.org/10.63125/edxgjg56">doi:10.63125/edxgjg56</a></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="row">
+      <div class="when">Book</div>
+      <div class="body entry">
+        <h3>Introducing AI: From Classical Intelligence to Generative Models</h3>
+        <p class="org">Rahman, M. M. (2026). The Foundations Series, Volume I. Twelve chapters.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recognition">
+    <div class="row head">
+      <div class="label">04 Recognition</div>
+      <h2>Awards, intellectual property and service</h2>
+    </div>
+    <div class="row">
+      <div class="when">Apr 2026</div>
+      <div class="body entry">
+        <h3>Best Paper Award, SCI-2026</h3>
+        <p class="org">8th International Conference on Smart Computing and Informatics, Swinburne Vietnam, Hanoi. For the paper on neuro-symbolic financial fraud analytics.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Aug 2026</div>
+      <div class="body entry">
+        <h3>Research Assistant of the Month</h3>
+        <p class="org">European Institute for Materials, AI &amp; Technology (EIMATEL), Madrid.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2025</div>
+      <div class="body entry">
+        <h3>Best Paper Award, ASRC 2025</h3>
+        <p class="org">American Scholarly Research Conference. For the meta-analytical review of AI use cases in healthcare, retail and cybersecurity.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Jul 2026</div>
+      <div class="body entry">
+        <h3>Copyright registration, Canada</h3>
+        <p class="org">Registration No. 1247031, “Machine Learning-Based Predictive Maintenance System for Industrial Equipment.” Co-owner.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Mar 2026</div>
+      <div class="body entry">
+        <h3>U.S. patent application, pending</h3>
+        <p class="org">Application No. 19/631,929, “Smart Nerve Activation Device for Healthcare.” Named co-inventor.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Peer review</div>
+      <div class="body">
+        <ul class="bullets">
+          <li><i>Cogent Economics &amp; Finance</i> (Taylor &amp; Francis), 2026</li>
+          <li><i>Statistics, Optimization and Information Computing</i> (International Academic Press), 2025–2026</li>
+          <li><i>Review of Applied Science and Technology</i>, 2025–present</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Member</div>
+      <div class="body">
+        <p>IEEE · Association for Computing Machinery · Association for the Advancement of Artificial Intelligence · International Institute of Business Analysis · Data Management Association International · International Society for Data Science and Analytics · Institute for Supply Management · Association for Supply Chain Management</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Press</div>
+      <div class="body">
+        <p>Daily Sun (Bangladesh), October 2025 · IssueWire, October 2025 · TBS Graduates, July 2026 · MSN, August 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="row head">
+      <div class="label">05 Experience</div>
+      <h2>Work, research appointments and education</h2>
+    </div>
+
+    <div class="row">
+      <div class="when">Jun 2026 – now</div>
+      <div class="body entry">
+        <h3>Senior Financial Analyst <span class="muted">(working title: Purchasing Agent)</span></h3>
+        <p class="org">Ball State University, Department of Purchasing Services · Muncie, Indiana</p>
+        <ul class="bullets">
+          <li>Procurement analysis and sourcing for technology, software and related commodities, including evaluation of vendor proposals, contracts and spend data.</li>
+          <li>Analysis of spend, vendor and transaction data to support financial transparency and accountability in public-sector procurement.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Feb – Jun 2026</div>
+      <div class="body entry">
+        <h3>Business Analyst</h3>
+        <p class="org">Green Property Preservation Inc. · Florida</p>
+        <ul class="bullets">
+          <li>Led requirements gathering and KPI definition for analytics-driven reporting and decision support.</li>
+          <li>Analyzed workflow and service-delivery data to identify inefficiencies, anomalies and compliance risks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Apr – Dec 2025</div>
+      <div class="body entry">
+        <h3>Graduate Student Assistant</h3>
+        <p class="org">Mary and John Gray Library, Lamar University · Beaumont, Texas</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2022 – 2023</div>
+      <div class="body entry">
+        <h3>Assistant Manager, Procurement</h3>
+        <p class="org">Teletalk Bangladesh Limited · Dhaka</p>
+        <ul class="bullets">
+          <li>Developed and executed procurement strategies, contributing to a 20–25% reduction in supply disruptions.</li>
+          <li>Negotiated high-value vendor contracts delivering 10–15% cost savings while improving supplier reliability.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2020 – 2021</div>
+      <div class="body entry">
+        <h3>Assistant Manager, Marketing &amp; Value-Added Services</h3>
+        <p class="org">Teletalk Bangladesh Limited · Dhaka</p>
+        <ul class="bullets">
+          <li>Managed CRM systems for customer segmentation and retention, and produced decision-making insights from performance data.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2019 – 2020</div>
+      <div class="body entry">
+        <h3>Principal Officer</h3>
+        <p class="org">AB Bank Limited · Bangladesh</p>
+        <ul class="bullets">
+          <li>Data-driven analysis supporting decisions across credit operations, customer engagement and risk assessment.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2016 – 2018</div>
+      <div class="body entry">
+        <h3>Management Trainee Officer</h3>
+        <p class="org">AB Bank Limited · Bangladesh</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2026 – now</div>
+      <div class="body entry">
+        <h3>Research Assistant (remote)</h3>
+        <p class="org">European Institute for Materials, AI &amp; Technology (EIMATEL) · Madrid, Spain. Supervised by Prof. Haewon Byeon.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2025 – now</div>
+      <div class="body entry">
+        <h3>Honorary Research Assistant</h3>
+        <p class="org">CyberX Mentor · Dhaka, Bangladesh. Supervised by Abdur Rahman Sarker.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024 – 2025</div>
+      <div class="body entry">
+        <h3>MS, Management Information Systems</h3>
+        <p class="org">Lamar University · Beaumont, Texas</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2013 – 2014</div>
+      <div class="body entry">
+        <h3>MBA, Marketing</h3>
+        <p class="org">University of Dhaka · Bangladesh</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">2009 – 2012</div>
+      <div class="body entry">
+        <h3>BBA, Marketing</h3>
+        <p class="org">University of Dhaka · Bangladesh</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">Tools</div>
+      <div class="body">
+        <ul class="bullets">
+          <li><b>Data analysis and BI:</b> SQL, Power BI, Tableau, Excel, KPI design and dashboards</li>
+          <li><b>Machine learning:</b> Python classification and ensemble models, neural and graph neural networks, SHAP, resampling for imbalanced data, time-series forecasting</li>
+          <li><b>Databases:</b> SQL Server, MySQL, query optimization, medallion pipeline architecture</li>
+          <li><b>Enterprise systems:</b> CRM analytics, procurement and e-sourcing workflows, public financial management systems</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="row head">
+      <div class="label">06 Contact</div>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="row">
+      <div class="when"></div>
+      <div class="body">
+        <p>For research collaboration, peer review or questions about the toolkit, message me on LinkedIn or open an issue on the GitHub repository.</p>
+        <div class="links">
+          <a class="btn solid" href="https://www.linkedin.com/in/mdmostafizurrahmanlamar/" rel="me noopener">Message on LinkedIn</a>
+          <a class="btn" href="https://github.com/mostafizurlamar-boop/public-payment-integrity-toolkit/issues">Open an issue</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=S8WBz-8AAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Personal website of Md Mostafizur Rahman. The work and views shown here are my own and do not represent Ball State University or any other organization.</p>
+    <div class="foot-links">
+      <a href="https://scholar.google.com/citations?user=S8WBz-8AAAAJ&amp;hl=en" rel="me noopener">Google Scholar</a>
+      <a href="https://github.com/mostafizurlamar-boop" rel="me noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mdmostafizurrahmanlamar/" rel="me noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".filters button");
+  var years = document.querySelectorAll(".row.year");
+  function apply(filter) {
+    years.forEach(function (year) {
+      var shown = 0;
+      year.querySelectorAll(".pubs > li").forEach(function (item) {
+        var match = filter === "all" ||
+          (filter === "award" ? item.hasAttribute("data-award") : item.getAttribute("data-type") === filter);
+        item.hidden = !match;
+        if (match) { shown += 1; }
+      });
+      year.hidden = shown === 0;
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-filter") === filter));
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { apply(button.getAttribute("data-filter")); });
+  });
+})();
+</script>
+</body>
+</html>
